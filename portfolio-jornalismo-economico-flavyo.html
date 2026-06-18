@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flavyo Daniel — Jornalismo Econômico</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper:   #FAFAF8;
+  --navy:    #0A2342;
+  --navy-mid:#1A3A5C;
+  --slate:   #4A5568;
+  --gold:    #C9922A;
+  --rule:    #D4CFC8;
+  --rule-mid:#B0A898;
+  --ink:     #1A1A1A;
+  --ink-mid: #3D3D3D;
+  --ink-light:#6B6B6B;
+  --white:   #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ─── MASTHEAD ─── */
+.masthead {
+  background: var(--white);
+  border-bottom: 3px solid var(--navy);
+  padding: 0;
+}
+
+.masthead-top {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.masthead-date {
+  font-size: 11px;
+  color: var(--ink-light);
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  padding-top: 4px;
+  white-space: nowrap;
+}
+
+.masthead-name-block {
+  text-align: center;
+  flex: 1;
+}
+
+.edition-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.masthead-name {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.masthead-tagline {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+  font-weight: 500;
+  margin-top: 6px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 6px 0;
+  margin-top: 10px;
+}
+
+.masthead-contact {
+  font-size: 11px;
+  color: var(--ink-light);
+  text-align: right;
+  padding-top: 4px;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.masthead-contact a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.masthead-contact a:hover { color: var(--gold); }
+
+/* ticker */
+.masthead-ticker {
+  border-top: 1px solid var(--rule);
+  background: var(--navy);
+  padding: 8px 0;
+  overflow: hidden;
+}
+
+.ticker-inner {
+  display: flex;
+  gap: 0;
+  white-space: nowrap;
+  animation: scroll-ticker 24s linear infinite;
+}
+
+.ticker-inner span {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 28px;
+}
+
+.ticker-inner span.sep {
+  color: var(--gold);
+  padding: 0 4px;
+}
+
+@keyframes scroll-ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── NAV ─── */
+nav {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.nav-inner a {
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+  padding: 13px 18px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-inner a:hover {
+  color: var(--navy);
+  border-bottom-color: var(--gold);
+}
+
+/* ─── HERO / FRONT PAGE ─── */
+.front-page {
+  background: var(--white);
+  border-bottom: 2px solid var(--navy);
+}
+
+.front-page-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* big headline col + sidebar */
+.front-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 0;
+  border-top: 3px double var(--navy);
+  padding-top: 28px;
+}
+
+.front-main {
+  padding-right: 40px;
+  border-right: 1px solid var(--rule);
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--navy);
+  padding: 3px 10px;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.section-label.gold { background: var(--gold); }
+
+.front-headline {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.front-deck {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--slate);
+  line-height: 1.5;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.byline {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-light);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.byline span { color: var(--navy); }
+
+.front-body {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-mid);
+  column-count: 2;
+  column-gap: 28px;
+  column-rule: 1px solid var(--rule);
+}
+
+.front-body p + p { margin-top: 14px; }
+
+/* sidebar */
+.front-sidebar {
+  padding-left: 32px;
+}
+
+.sidebar-block {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sidebar-block:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.sidebar-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.sidebar-stat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sidebar-stat-num {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.sidebar-stat-label {
+  font-size: 12px;
+  color: var(--slate);
+  line-height: 1.3;
+}
+
+.sidebar-list {
+  list-style: none;
+}
+
+.sidebar-list li {
+  font-size: 13px;
+  color: var(--ink-mid);
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--rule);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sidebar-list li::before {
+  content: '›';
+  color: var(--gold);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sidebar-list li:last-child { border-bottom: none; }
+
+/* ─── MAIN ─── */
+main { max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
+
+/* ─── SECTION ─── */
+.editorial-section { padding: 56px 0 0; }
+
+.ed-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.ed-header-rule {
+  height: 1px;
+  background: var(--rule-mid);
+}
+
+.ed-header-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+/* ─── PUBLICAÇÕES ─── */
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+}
+
+.pub-card {
+  padding: 28px 24px;
+  border-right: 1px solid var(--rule);
+  position: relative;
+  background: var(--white);
+  transition: background 0.2s;
+}
+
+.pub-card:last-child { border-right: none; }
+.pub-card:hover { background: #F5F3EE; }
+
+.pub-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.pub-card:hover::before { transform: scaleX(1); }
+
+.pub-venue {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.pub-headline {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.pub-byline {
+  font-size: 11px;
+  color: var(--ink-light);
+  margin-bottom: 8px;
+}
+
+.pub-byline strong { color: var(--navy); }
+
+.pub-date {
+  font-size: 11px;
+  color: var(--ink-light);
+  font-style: italic;
+}
+
+.pub-also {
+  border-top: 1px solid var(--rule);
+  margin-top: 24px;
+  padding-top: 24px;
+  background: var(--white);
+  padding: 24px;
+}
+
+.pub-also-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+.pub-print-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pub-print-row:last-child { border-bottom: none; }
+
+.pub-print-tag {
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--navy);
+  color: var(--white);
+  padding: 3px 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pub-print-info h4 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.pub-print-info p {
+  font-size: 12px;
+  color: var(--ink-light);
+}
+
+/* ─── EXPERIÊNCIA ─── */
+.exp-timeline { display: flex; flex-direction: column; gap: 0; }
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.exp-item:last-child { border-bottom: none; }
+
+.exp-meta { padding-top: 2px; }
+
+.exp-period {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.exp-org {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.exp-role {
+  font-size: 12px;
+  color: var(--ink-light);
+  margin-top: 3px;
+  font-style: italic;
+}
+
+.exp-body h4 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.exp-body p {
+  font-size: 14px;
+  color: var(--ink-mid);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exp-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1px solid var(--rule-mid);
+  color: var(--slate);
+}
+
+/* ─── HABILIDADES ─── */
+.skills-band {
+  background: var(--navy);
+  padding: 56px 0;
+  margin: 56px -24px 0;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.skills-band-inner { max-width: 1080px; margin: 0 auto; }
+
+.skills-band .ed-header-title { color: rgba(255,255,255,0.5); }
+.skills-band .ed-header-rule { background: rgba(255,255,255,0.15); }
+
+.skills-cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.skill-col {
+  padding: 28px 28px 28px 0;
+  border-right: 1px solid rgba(255,255,255,0.12);
+  margin-right: 28px;
+}
+
+.skill-col:last-child {
+  border-right: none;
+  margin-right: 0;
+}
+
+.skill-col-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.skill-col ul { list-style: none; }
+
+.skill-col li {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.skill-col li::before {
+  content: '—';
+  color: var(--gold);
+  font-size: 10px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.skill-col li:last-child { border-bottom: none; }
+
+/* ─── FORMAÇÃO ─── */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+}
+
+.edu-card {
+  background: var(--white);
+  padding: 28px 28px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.edu-card:nth-child(2n) { border-right: none; }
+.edu-card:nth-last-child(-n+2) { border-bottom: none; }
+
+.edu-card-bar {
+  width: 32px;
+  height: 3px;
+  background: var(--gold);
+  margin-bottom: 14px;
+}
+
+.edu-period {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.edu-card h4 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.edu-card p {
+  font-size: 13px;
+  color: var(--slate);
+}
+
+/* ─── PROJETOS ─── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+}
+
+.project-card {
+  background: var(--white);
+  padding: 32px 28px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-card:nth-child(2n) { border-right: none; }
+.project-card:nth-last-child(-n+2) { border-bottom: none; }
+
+.project-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.project-card h4 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.project-card p {
+  font-size: 14px;
+  color: var(--ink-mid);
+  line-height: 1.65;
+}
+
+.project-card .detail {
+  font-size: 12px;
+  color: var(--slate);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dotted var(--rule);
+}
+
+/* ─── CONTATO ─── */
+.contact-band {
+  background: var(--ink);
+  padding: 56px 24px;
+  margin: 56px -24px 0;
+}
+
+.contact-band-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 48px;
+}
+
+.contact-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.contact-band h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.contact-band p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 12px 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: border-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.contact-link:hover {
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+.contact-link-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--navy);
+  padding: 20px 24px;
+}
+
+.footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+footer p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.footer-name {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .front-grid { grid-template-columns: 1fr; }
+  .front-main { padding-right: 0; border-right: none; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .front-sidebar { padding-left: 0; padding-top: 28px; }
+  .front-body { column-count: 1; }
+  .pub-grid { grid-template-columns: 1fr; }
+  .pub-card { border-right: none; border-bottom: 1px solid var(--rule); }
+  .pub-card:last-child { border-bottom: none; }
+  .exp-item { grid-template-columns: 1fr; gap: 8px; }
+  .skills-cols { grid-template-columns: 1fr 1fr; }
+  .skill-col { border-right: none; margin-right: 0; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .edu-card { border-right: none; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card { border-right: none; }
+  .contact-band-inner { grid-template-columns: 1fr; }
+  .masthead-top { flex-direction: column; align-items: center; text-align: center; }
+  .masthead-contact { text-align: center; }
+  .masthead-date { text-align: center; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-top">
+    <div class="masthead-date">
+      São Paulo, SP<br>
+      Jornalismo Econômico
+    </div>
+    <div class="masthead-name-block">
+      <span class="edition-label">Portfólio Profissional</span>
+      <div class="masthead-name">Flavyo Daniel</div>
+      <div class="masthead-tagline">Jornalista · Economia &amp; Finanças · Produção de Conteúdo Jornalístico</div>
+    </div>
+    <div class="masthead-contact">
+      <a href="mailto:flavyodaniel95@gmail.com">flavyodaniel95@gmail.com</a><br>
+      <a href="tel:+5532991774965">(32) 99177-4965</a><br>
+      <a href="https://linkedin.com/in/flavyo-daniel" target="_blank">linkedin.com/in/flavyo-daniel</a><br>
+      <a href="https://flavodaniel.github.io/Portfolio1/" target="_blank">flavyodaniel.github.io/Portfolio1</a>
+    </div>
+  </div>
+
+  <div class="masthead-ticker">
+    <div class="ticker-inner">
+      <span>Valor Econômico</span><span class="sep">◆</span>
+      <span>Mercados &amp; Finanças</span><span class="sep">◆</span>
+      <span>Ibovespa</span><span class="sep">◆</span>
+      <span>Política Monetária</span><span class="sep">◆</span>
+      <span>Fed · Banco Central</span><span class="sep">◆</span>
+      <span>Renda Fixa</span><span class="sep">◆</span>
+      <span>Câmbio</span><span class="sep">◆</span>
+      <span>Jornalismo em Tempo Real</span><span class="sep">◆</span>
+      <span>Valor Pro</span><span class="sep">◆</span>
+      <span>Valor Econômico</span><span class="sep">◆</span>
+      <span>Mercados &amp; Finanças</span><span class="sep">◆</span>
+      <span>Ibovespa</span><span class="sep">◆</span>
+      <span>Política Monetária</span><span class="sep">◆</span>
+      <span>Fed · Banco Central</span><span class="sep">◆</span>
+      <span>Renda Fixa</span><span class="sep">◆</span>
+      <span>Câmbio</span><span class="sep">◆</span>
+      <span>Jornalismo em Tempo Real</span><span class="sep">◆</span>
+      <span>Valor Pro</span><span class="sep">◆</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#sobre">Perfil</a>
+    <a href="#publicacoes">Publicações</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#formacao">Formação</a>
+    <a href="#contato">Contato</a>
+  </div>
+</nav>
+
+<!-- FRONT PAGE / HERO -->
+<div class="front-page" id="sobre">
+  <div class="front-page-inner">
+    <div class="front-grid">
+
+      <div class="front-main">
+        <span class="section-label">Perfil</span>
+        <h1 class="front-headline">Do impresso ao tempo real: jornalismo econômico com precisão e velocidade</h1>
+        <p class="front-deck">Jornalista formado pela UFJF com passagem pelo Valor Econômico — experiência em apuração, redação e produção de conteúdo para o mercado financeiro em múltiplas plataformas.</p>
+        <p class="byline">Por <span>Flavyo Daniel</span> &mdash; São Paulo</p>
+        <div class="front-body">
+          <p>Jornalista formado pela Universidade Federal de Juiz de Fora e pós-graduado em Comunicação Eleitoral e Marketing Político, com experiência consolidada em apuração, redação e produção de conteúdo jornalístico para diferentes plataformas.</p>
+          <p>No Valor Econômico, atuou como trainee produzindo notícias para o jornal impresso, site e para a plataforma Valor Pro — sistema de informações em tempo real voltado a investidores e profissionais do mercado financeiro.</p>
+          <p>Cobriu temas como política monetária do Fed e Banco Central, mercado de ações (Ibovespa), câmbio e perspectivas macroeconômicas. Capacidade de adaptar linguagem para públicos especializados com agilidade e precisão em ambiente de alta demanda.</p>
+          <p>Tem interesse declarado em cobertura econômica, negócios e políticas públicas, e background diferenciado que inclui atuação na esfera legislativa e municipal, além de projetos autorais de longo alcance.</p>
+        </div>
+      </div>
+
+      <div class="front-sidebar">
+        <div class="sidebar-block">
+          <p class="sidebar-label">Números de destaque</p>
+          <div class="sidebar-stat-row">
+            <span class="sidebar-stat-num">3+</span>
+            <span class="sidebar-stat-label">Matérias publicadas<br>no Valor Econômico</span>
+          </div>
+          <div class="sidebar-stat-row">
+            <span class="sidebar-stat-num">1</span>
+            <span class="sidebar-stat-label">Livro-reportagem<br>publicado (Ed. Perensin)</span>
+          </div>
+          <div class="sidebar-stat-row">
+            <span class="sidebar-stat-num">50+</span>
+            <span class="sidebar-stat-label">Episódios de podcast<br>produzidos</span>
+          </div>
+        </div>
+
+        <div class="sidebar-block">
+          <p class="sidebar-label">Cobertura</p>
+          <ul class="sidebar-list">
+            <li>Política monetária (Fed &amp; Bacen)</li>
+            <li>Mercado de ações — Ibovespa</li>
+            <li>Câmbio e ativos internacionais</li>
+            <li>Renda fixa e juros</li>
+            <li>Negócios e empresas</li>
+            <li>Políticas públicas</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-block">
+          <p class="sidebar-label">Plataformas</p>
+          <ul class="sidebar-list">
+            <li>Valor Econômico (impresso)</li>
+            <li>Valor Econômico (site)</li>
+            <li>Valor Pro (tempo real)</li>
+            <li>Jornalismo digital</li>
+            <li>Produção multimídia</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- PUBLICAÇÕES -->
+  <section class="editorial-section" id="publicacoes">
+    <div class="ed-header">
+      <span class="ed-header-title">Publicações</span>
+      <div class="ed-header-rule"></div>
+    </div>
+
+    <!-- 3 matérias digitais -->
+    <div class="pub-grid">
+      <div class="pub-card">
+        <p class="pub-venue">Valor Econômico · Nov 2025</p>
+        <h3 class="pub-headline">Rali do Ibovespa tem fôlego para seguir, mas deve ser mais seletivo</h3>
+        <p class="pub-byline">Por <strong>Arthur Stoffel e Flavyo Daniel</strong>, Bruna Furlani e Maria Fernanda Salinet — São Paulo</p>
+        <p class="pub-date">30/11/2025 · 07h01</p>
+      </div>
+      <div class="pub-card">
+        <p class="pub-venue">Valor Econômico · Nov 2025</p>
+        <h3 class="pub-headline">Em pesquisa do BofA, maioria vê Ibovespa acima dos 180 mil pontos em 2026</h3>
+        <p class="pub-byline">Por <strong>Flavyo Daniel</strong>, Valor — São Paulo</p>
+        <p class="pub-date">19/11/2025 · 19h50</p>
+      </div>
+      <div class="pub-card">
+        <p class="pub-venue">Valor Econômico · Nov 2025</p>
+        <h3 class="pub-headline">Peso chileno avança após 1º turno das eleições com candidato pró-mercado favorito para presidência</h3>
+        <p class="pub-byline">Por <strong>Arthur Stoffel e Flavyo Daniel</strong>, Valor — São Paulo</p>
+        <p class="pub-date">17/11/2025 · 10h00</p>
+      </div>
+    </div>
+
+    <!-- impresso -->
+    <div class="pub-also">
+      <p class="pub-also-label">Publicação impressa · Valor Econômico — Edição de 20 de novembro de 2025</p>
+      <div class="pub-print-row">
+        <span class="pub-print-tag">C2 · Finanças</span>
+        <div class="pub-print-info">
+          <h4>Ata reforça divisão no Fed e amplia aposta em juro estável</h4>
+          <p>Colaboração de Flavyo Daniel — Cristiane Euclydes e Luana Reis — São Paulo · Valor Econômico impresso</p>
+        </div>
+      </div>
+      <div class="pub-print-row">
+        <span class="pub-print-tag">C2 · Mercados</span>
+        <div class="pub-print-info">
+          <h4>'Payroll' pode ajudar a definir taxa nos EUA</h4>
+          <p>Colaboração de Flavyo Daniel — Arthur Stoffel e Cristiane Euclydes — São Paulo · Valor Econômico impresso</p>
+        </div>
+      </div>
+      <div class="pub-print-row">
+        <span class="pub-print-tag">C2 · Mercados</span>
+        <div class="pub-print-info">
+          <h4>Ibovespa cai e dólar sobe com exterior</h4>
+          <p>Colaboração de Flavyo Daniel — Arthur Cagliari, Vinícius Locena, Amanda Salinet e Gabriel Caldeira — São Paulo · Valor Econômico impresso</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section class="editorial-section" id="experiencia">
+    <div class="ed-header">
+      <span class="ed-header-title">Experiência</span>
+      <div class="ed-header-rule"></div>
+    </div>
+
+    <div class="exp-timeline">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">Out – Nov 2025</p>
+          <p class="exp-org">Valor Econômico</p>
+          <p class="exp-role">Trainee em Jornalismo</p>
+        </div>
+        <div class="exp-body">
+          <h4>Jornalismo econômico em tempo real no maior veículo de finanças do Brasil</h4>
+          <p>Apuração e redação de notícias para o jornal impresso, site e produção de notas para a plataforma Valor Pro — ferramenta de informações em tempo real voltada a investidores profissionais. Cobertura de mercados financeiros, câmbio, política monetária e empresas. Adaptação de linguagem para público especializado com agilidade e precisão em ambiente de alta demanda editorial.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Valor Pro</span>
+            <span class="exp-tag">Tempo real</span>
+            <span class="exp-tag">Impresso</span>
+            <span class="exp-tag">Ibovespa</span>
+            <span class="exp-tag">Câmbio</span>
+            <span class="exp-tag">Fed</span>
+            <span class="exp-tag">Bacen</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">Mai 2023 – Dez 2024</p>
+          <p class="exp-org">Câmara Municipal de Juiz de Fora</p>
+          <p class="exp-role">Assessor Legislativo</p>
+        </div>
+        <div class="exp-body">
+          <h4>Cobertura legislativa e produção jornalística no poder público</h4>
+          <p>Produção de conteúdo jornalístico e institucional, entrevistas, podcasts e cobertura de atividades legislativas. Gestão de redes sociais institucionais com foco em engajamento. Experiência direta com a rotina parlamentar e a comunicação de temas de interesse público.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Jornalismo institucional</span>
+            <span class="exp-tag">Cobertura legislativa</span>
+            <span class="exp-tag">Podcast</span>
+            <span class="exp-tag">Entrevistas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">Jun 2021 – Fev 2023</p>
+          <p class="exp-org">Prefeitura de Juiz de Fora</p>
+          <p class="exp-role">Estagiário — Assessoria de Imprensa</p>
+        </div>
+        <div class="exp-body">
+          <h4>Base em assessoria de imprensa e comunicação pública</h4>
+          <p>Produção de conteúdo institucional, elaboração de releases e relacionamento com a imprensa. Fundação prática em redação jornalística aplicada ao setor público e às demandas de comunicação governamental.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Assessoria de imprensa</span>
+            <span class="exp-tag">Releases</span>
+            <span class="exp-tag">Comunicação pública</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="editorial-section" id="projetos">
+    <div class="ed-header">
+      <span class="ed-header-title">Projetos de Destaque</span>
+      <div class="ed-header-rule"></div>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <p class="project-type">Livro-Reportagem</p>
+        <h4>"O olhar do invisível — as marcas da pandemia que o tempo não pode apagar"</h4>
+        <p>Investigação jornalística de longo fôlego sobre os impactos humanos da pandemia que escapam dos dados oficiais. Demonstra capacidade narrativa, apuração em profundidade e condução de projeto editorial completo.</p>
+        <p class="detail">Editora Perensin · Publicado em novembro de 2024 · Palestrante na Feira do Livro Vozes JF (2026)</p>
+      </div>
+      <div class="project-card">
+        <p class="project-type">Podcast Autoral</p>
+        <h4>"E nem me contaram" — 50 episódios, mais de 50 convidados</h4>
+        <p>Projeto de podcast sobre vida universitária criado e conduzido de forma completamente autoral. Gerou mídia espontânea nas páginas da UFJF e do Vianna Jr., demonstrando capacidade de construir audiência e projeto editorial sustentável.</p>
+        <p class="detail">Duração: quase 3 anos · 50 episódios · +50 convidados</p>
+      </div>
+      <div class="project-card">
+        <p class="project-type">Roteiro de Campanha Institucional</p>
+        <h4>Campanha do Dia da Consciência Negra — Prefeitura de Juiz de Fora (2021)</h4>
+        <p>Roteiro da campanha oficial de uma das datas mais sensíveis do calendário público. Demonstra habilidade em comunicação institucional com responsabilidade simbólica e domínio de narrativa para diferentes suportes.</p>
+        <p class="detail">Prefeitura de Juiz de Fora · 2021</p>
+      </div>
+      <div class="project-card">
+        <p class="project-type">Outros podcasts autorais</p>
+        <h4>"Então, Militão" (14 eps.) e "Resenha JF" (16 eps.)</h4>
+        <p>Dois projetos de podcast independentes com roteiro, produção e apresentação autorais. Versatilidade de linguagem e capacidade de criar formatos diferentes para públicos distintos.</p>
+        <p class="detail">30 episódios produzidos no total · Projetos independentes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <div id="habilidades" class="skills-band">
+    <div class="skills-band-inner">
+      <div class="ed-header" style="margin-bottom:28px;">
+        <span class="ed-header-title">Habilidades</span>
+        <div class="ed-header-rule"></div>
+      </div>
+      <div class="skills-cols">
+        <div class="skill-col">
+          <p class="skill-col-title">Jornalismo</p>
+          <ul>
+            <li>Apuração jornalística</li>
+            <li>Redação jornalística</li>
+            <li>Jornalismo em tempo real</li>
+            <li>Cobertura econômica</li>
+            <li>Jornalismo digital</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <p class="skill-col-title">Produção</p>
+          <ul>
+            <li>Conteúdo multimídia</li>
+            <li>Storytelling</li>
+            <li>Livro-reportagem</li>
+            <li>Podcast (roteiro e produção)</li>
+            <li>Releases e assessoria</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <p class="skill-col-title">Análise</p>
+          <ul>
+            <li>Análise de informações públicas</li>
+            <li>Leitura de indicadores macro</li>
+            <li>Noções de orçamento público</li>
+            <li>Acompanhamento de mercados</li>
+            <li>Política monetária</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <p class="skill-col-title">Formatos</p>
+          <ul>
+            <li>Jornal impresso</li>
+            <li>Plataforma digital</li>
+            <li>Tempo real (Valor Pro)</li>
+            <li>Redes sociais</li>
+            <li>Áudio e vídeo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAÇÃO -->
+  <section class="editorial-section" id="formacao">
+    <div class="ed-header">
+      <span class="ed-header-title">Formação</span>
+      <div class="ed-header-rule"></div>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-card-bar"></div>
+        <p class="edu-period">Jun 2023 – Jun 2024</p>
+        <h4>Pós-graduação em Comunicação Eleitoral e Marketing Político</h4>
+        <p>Universidade Estácio de Sá</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-card-bar"></div>
+        <p class="edu-period">Mar 2018 – Abr 2023</p>
+        <h4>Bacharelado em Jornalismo</h4>
+        <p>Universidade Federal de Juiz de Fora (UFJF)</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-card-bar"></div>
+        <p class="edu-period">Udemy · 40h</p>
+        <h4>Marketing Digital</h4>
+        <p>Identidade de marca, e-mail marketing, redes sociais, Google Ads</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-card-bar"></div>
+        <p class="edu-period">Instituto Legislativo Brasileiro · 40h</p>
+        <h4>Introdução ao Orçamento Público</h4>
+        <p>Processo orçamentário, receita, despesa e execução no poder legislativo</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CONTATO -->
+<div id="contato" class="contact-band">
+  <div class="contact-band-inner">
+    <div>
+      <p class="contact-kicker">Entre em contato</p>
+      <h2>Disponível para novas oportunidades em jornalismo econômico</h2>
+      <p>Cobertura de mercados, finanças, negócios e políticas públicas.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:flavyodaniel95@gmail.com" class="contact-link">
+        <div>
+          <span class="contact-link-label">E-mail</span>
+          flavyodaniel95@gmail.com
+        </div>
+      </a>
+      <a href="tel:+5532991774965" class="contact-link">
+        <div>
+          <span class="contact-link-label">Telefone</span>
+          (32) 99177-4965
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/flavyo-daniel" target="_blank" class="contact-link">
+        <div>
+          <span class="contact-link-label">LinkedIn</span>
+          linkedin.com/in/flavyo-daniel
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-name">Flavyo Daniel</span>
+    <p>Jornalista · Economia &amp; Finanças · São Paulo, SP</p>
+    <p>flavyodaniel95@gmail.com · (32) 99177-4965</p>
+  </div>
+</footer>
+
+</body>
+</html>
